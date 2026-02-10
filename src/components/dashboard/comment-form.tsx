@@ -13,11 +13,21 @@ interface CommentFormProps {
     isPending: boolean;
 }
 
+const sampleComments = `The proposed amendment to Section 5(a) is a welcome change and will greatly benefit small businesses by reducing the compliance burden.
+I strongly object to the new data retention policy outlined in Clause 12. It's a gross invasion of privacy with no clear justification for such long-term storage of personal information.
+While the intent of the bill is commendable, the language in Chapter 3 is too ambiguous and could lead to inconsistent enforcement. I suggest a revision for clarity.
+The environmental impact assessment framework needs to be more stringent. The current proposal does not go far enough to protect our natural resources.
+The provision for public-private partnerships is a step in the right direction. This will accelerate infrastructure development and create jobs.
+The timeline for implementation seems overly optimistic. A phased rollout would be more practical and allow for adjustments based on initial feedback.
+I am concerned about the lack of a dedicated appeals process. Citizens must have a clear and accessible way to challenge decisions made under this new regulation.
+Kudos to the committee for including provisions for digital literacy programs. This is crucial for ensuring equitable access for all citizens in the digital age.
+The definition of 'essential services' should be expanded to include internet access, especially in rural areas. The current definition is too narrow.`;
+
 export function CommentForm({ formAction, isPending }: CommentFormProps) {
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const [comments, setComments] = useState('');
+  const [comments, setComments] = useState(sampleComments);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
